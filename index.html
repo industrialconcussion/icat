@@ -179,7 +179,7 @@ h2.step{font-family:var(--disp);font-weight:800;font-size:27px;line-height:1.1;m
     <img src="ici-logo-white.png" alt="" aria-hidden="true" width="56" height="56" style="display:block;flex:0 0 auto">
     <div>
       <h1>ICAT</h1>
-      <p>Industrial Concussion Assessment Tool · Occupational head-injury pathway · v1.1</p>
+      <p>Industrial Concussion Assessment Tool · Occupational head-injury pathway · v1.2</p>
     </div>
   </div>
 </header>
@@ -205,6 +205,10 @@ function gcsTotal(){const e=+S.vit.gcsE||0,v=+S.vit.gcsV||0,m=+S.vit.gcsM||0;ret
 function vitalEmergency(){const g=gcsTotal();return (g!==null&&g<15)||S.vit.pupil==="abn"||!!(S.vit.spo2&&+S.vit.spo2<92);}
 
 const RED_FLAGS = [
+  // CDC adult / HEADS UP danger signs added in v1.2 (not in v1.1):
+  // Source: CDC TBI adult danger signs https://www.cdc.gov/traumatic-brain-injury/signs-symptoms/
+  // and CDC HEADS UP https://www.cdc.gov/heads-up/signs-symptoms/index.html
+  // Wording adapted for a workplace first-responder observer (Path A).
   ["Neck pain or tenderness","Do not move the worker if spinal injury is possible"],
   ["Double vision",""],
   ["Weakness, tingling, or burning in arms or legs",""],
@@ -213,7 +217,9 @@ const RED_FLAGS = [
   ["Loss of consciousness","Any duration"],
   ["Deteriorating conscious state","Increasingly drowsy or hard to rouse"],
   ["Vomiting","More than once, or worsening"],
-  ["Increasingly restless, agitated, or combative",""],
+  ["Increasing confusion, restlessness, agitation, or combativeness","Getting worse over time; cannot recognize people or places"],
+  ["Slurred speech or unusual behavior",""],
+  ["One pupil larger than the other","Pupils of unequal size"],
   ["Visible skull deformity or suspected fracture",""],
   ["High-energy mechanism","Fall from height, struck by powered equipment or vehicle, or entrapment"]
 ];
@@ -672,9 +678,9 @@ function scrDecision(){
       <option>EMS transport, emergency evaluation; reported through the organization's injury-reporting process</option>
       <option>Urgent physician referral, same day; reported through the organization's injury-reporting process</option>
       <option>Removed from duty, monitored, clinical follow-up scheduled; reported through the organization's injury-reporting process</option>
-      <option>Modified duty per organizational policy, no safety-sensitive tasks; reported through the organization's injury-reporting process</option>
+      <option>Refer to physician; work status per physician's written orders; reported through the organization's injury-reporting process</option>
       <option>No findings, monitor and re-screen per protocol; reported through the organization's injury-reporting process</option></select></div>
-  <div class="f"><label>Return-to-work note</label><textarea data-bind="rtw" placeholder="Work status, restrictions, graduated RTW plan, follow-up date…"></textarea></div>`:""}
+  <div class="f"><label>Notes for the treating physician</label><textarea data-bind="rtw" placeholder="Observations and information to share with the physician. Work status and restrictions are set only by the physician."></textarea></div>`:""}
   <div class="f"><label>Assessor notes</label><textarea data-note placeholder="Anything else relevant to this event…"></textarea></div>
   ${nav("Generate report")}</div>`;
 }
@@ -740,7 +746,7 @@ function scrReport(){
   const out=[];
   /* Assessment record */
   out.push(sec("Assessment record",
-    kv("Tool / version","ICAT v1.1 (Industrial Concussion Assessment Tool)")+
+    kv("Tool / version","ICAT v1.2")+
     kv("Assessment started (device clock)",fmtStamp(S.started))+
     kv("End time of assessment",w.endTime)+
     kv("Report generated (device clock)",fmtStamp(new Date()))+
@@ -830,9 +836,9 @@ function scrReport(){
   out.push(sec("Injury reporting",
     kv("Injury reported per organizational policy",S.injrep.called?"Yes":"No (not confirmed)",!S.injrep.called)+
     kv("Time reported",S.injrep.time)+kv("Incident / case reference #",S.injrep.ref)));
-  if(clin) out.push(sec("Disposition",kv("Clinical disposition",S.disp)+kv("Return-to-work note",S.rtw)));
+  if(clin) out.push(sec("Disposition",kv("Clinical disposition",S.disp)+kv("Notes for the treating physician",S.rtw)));
   out.push(`<section class="rsec"><h3>Assessor notes</h3><p class="rtext${S.notes?"":" nr"}">${esc(S.notes)||NR}</p></section>`);
-  const runHead=`ICAT v1.1 | Worker: ${w.name||NR}${w.id?" (ID "+w.id+")":""} | Date of injury: ${w.date||NR}`;
+  const runHead=`ICAT v1.2 | Worker: ${w.name||NR}${w.id?" (ID "+w.id+")":""} | Date of injury: ${w.date||NR}`;
   return `<div class="card rep">
   <style>@page{@top-left{content:${cssStr(runHead)}}}</style>
   <div class="noprint">
@@ -846,7 +852,7 @@ function scrReport(){
   <div class="printonly printhead">
     <img src="ici-logo-navy.png" alt="Industrial Concussion Institute" width="52" height="52">
     <div><div class="ph-title">ICAT: Industrial Concussion Assessment Tool</div>
-    <div class="ph-sub">Occupational head-injury assessment record · ICAT v1.1 · Industrial Concussion Institute · Generated ${esc(fmtStamp(new Date()))}</div></div>
+    <div class="ph-sub">Occupational head-injury assessment record · ICAT v1.2 · Industrial Concussion Institute · Generated ${esc(fmtStamp(new Date()))}</div></div>
   </div>
   <section class="rsec"><h3>Outcome</h3>
   <p style="margin:6px 0"><span class="${o.badge}">${o.lvl==="em"?"EMERGENCY":o.lvl==="warn"?"Remove From Duty":"Monitor"}</span></p>
@@ -858,7 +864,7 @@ function scrReport(){
     <div class="sigrow"><span class="sigline wide">Worker signature</span><span class="sigline">Date / time</span></div>
   </section>
   <section class="rsec"><p class="legal">ICAT is an evidence-informed occupational concussion framework. It is <b>not a diagnostic instrument</b> and does not replace licensed medical evaluation, clinical judgment, employer policy, or applicable regulations. Where conflicts exist, organizational policy and regulation take precedence. ICAT is worker-first: it must never be used to minimize symptoms, pressure a worker to remain at work, or prioritize productivity over health and safety. Handle this record per your organization's medical-privacy requirements. This report was generated on the assessor's device; no assessment data is transmitted or stored by ICAT.</p>
-  <p class="legal" style="margin-top:6px;border-top:none;padding-top:0"><b>Educational use only. Not a diagnostic instrument.</b> ICAT v1.1 · © 2026 Industrial Concussion Institute LLC</p></section>
+  <p class="legal" style="margin-top:6px;border-top:none;padding-top:0"><b>Educational use only. Not a diagnostic instrument.</b> ICAT v1.2 · © 2026 Industrial Concussion Institute LLC</p></section>
   <div class="nav noprint"><button class="btn ghost" onclick="location.reload()">Start new assessment</button></div>
   </div>`;
 }
@@ -906,7 +912,7 @@ async function signupSubmit(e){
   if(honey){signupMsg("ok","Thanks, you're on the list.");return false;} // bot trap: do not send
   const payload={ // contact fields only
     name, email, organization:org, role,
-    timestamp:new Date().toISOString(), source:"ICAT v1.1",
+    timestamp:new Date().toISOString(), source:"ICAT v1.2",
     _subject:"New ICAT contact sign-up", _template:"table", _captcha:"false", _honey:""
   };
   signupMsg("sending","Sending...");

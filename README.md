@@ -1,4 +1,4 @@
-# ICAT Assessment Tool (v1.1)
+# ICAT Assessment Tool (v1.2)
 
 A free, single-file web app for recognizing and documenting suspected concussion in industrial and occupational settings. Built for safety managers, first aiders, injury prevention specialists, and onsite medical professionals at any worksite.
 
