@@ -1,21 +1,60 @@
-MIT License
+Industrial Concussion Institute LLC Source-Available Non-Commercial License
 
-Copyright (c) 2026 Industrial Concussion Institute LLC
+Copyright (c) 2026 Industrial Concussion Institute LLC. All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+U.S. Copyright filed (eCO #1-15236033771, #1-15236086111).
+ICAT™ is a trademark of Industrial Concussion Institute LLC
+(USPTO Serial #50044524, Classes 041/044, pending).
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. Permission granted
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+Industrial Concussion Institute LLC permits you to view the source of the
+published ICAT™ web tool in this repository and to use the published tool,
+as-is and unmodified, for non-commercial, educational, and internal workplace
+concussion recognition, assessment, and documentation.
+
+2. Restrictions
+
+Without prior written permission from Industrial Concussion Institute LLC,
+you may not:
+
+  a. sell, resell, rent, lease, or otherwise commercially exploit the tool
+     or any part of it;
+  b. redistribute the tool commercially, including bundling it with any
+     product or service offered for a fee;
+  c. white-label, rebrand, or present the tool as your own;
+  d. sublicense the tool or any rights in it;
+  e. create, distribute, or offer derivative commercial products based on
+     the tool, its code, its content, or its methods; or
+  f. remove or alter any copyright, trademark, or license notice.
+
+3. Trademarks
+
+All rights to the ICAT™ and Industrial Concussion Institute trademarks,
+names, and logos are reserved by Industrial Concussion Institute LLC. This
+license grants no right to use them except as they appear in the published
+tool.
+
+4. Reservation of rights
+
+All rights not expressly granted in this license are reserved by Industrial
+Concussion Institute LLC. No rights are granted by implication or estoppel.
+
+5. No warranty
+
+THE TOOL IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL
+INDUSTRIAL CONCUSSION INSTITUTE LLC BE LIABLE FOR ANY CLAIM, DAMAGES, OR
+OTHER LIABILITY ARISING FROM, OUT OF, OR IN CONNECTION WITH THE TOOL OR ITS
+USE.
+
+6. Important notice
+
+ICAT is a recognition and referral tool. It is not a diagnostic instrument
+and does not replace licensed medical evaluation, clinical judgment, your
+organization's policies, or applicable regulations. Educational use only;
+not medical advice.
+
+For permission requests or ICAT training, contact Industrial Concussion
+Institute LLC at https://industrialconcussion.org/contact
